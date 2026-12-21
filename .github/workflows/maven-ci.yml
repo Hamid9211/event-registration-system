@@ -1,0 +1,47 @@
+# Continuous Integration (lab manual, Lab 11 section 3.2):
+# every push and every pull request compiles, tests and packages the application.
+name: Java CI Pipeline
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build and Test
+        run: mvn -B clean package
+
+      - name: Test Summary
+        if: always()
+        run: |
+          echo "### JUnit results" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run:" target/surefire-reports/*.txt >> "$GITHUB_STEP_SUMMARY" || echo "no test reports" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-registration-jar
+          path: target/*.jar
+          if-no-files-found: ignore
