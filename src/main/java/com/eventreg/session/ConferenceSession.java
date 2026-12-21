@@ -52,6 +52,9 @@ public final class ConferenceSession {
     Objects.requireNonNull(participantId, "participantId");
     lock.lock();
     try {
+      if (attendees.contains(participantId)) {
+        return ReservationOutcome.ALREADY_REGISTERED;
+      }
       if (attendees.size() >= capacity) {
         return ReservationOutcome.SESSION_FULL;
       }
