@@ -45,18 +45,53 @@ public final class ConferenceSession {
   /**
    * Tries to reserve a seat for the participant. Thread-safe.
    *
+   * <p>Rules, checked in this order while holding the lock:
+   * <ol>
+   *   <li>a participant who already has a seat gets {@link ReservationOutcome#ALREADY_REGISTERED}
+   *       (a duplicate never uses up a second seat);</li>
+   *   <li>if no seat is free the result is {@link ReservationOutcome#SESSION_FULL};</li>
+   *   <li>otherwise a seat is taken: {@link ReservationOutcome#RESERVED}.</li>
+   * </ol>
+   *
    * @param participantId participant to register
-   * @return {@link ReservationOutcome#RESERVED} or {@link ReservationOutcome#SESSION_FULL}
+   * @return the outcome of the reservation
    */
   public ReservationOutcome reserve(String participantId) {
     Objects.requireNonNull(participantId, "participantId");
     lock.lock();
     try {
-      if (attendees.size() >= capacity) {
-        return ReservationOutcome.SESSION_FULL;
-      }
-      attendees.add(participantId);
-      return ReservationOutcome.RESERVED;
+      return reserveWhileLocked(participantId);
+    } finally {
+      lock.unlock();
+    }
+  }
+
+  /** The reservation rules; the caller must hold {@link #lock}. */
+  private ReservationOutcome reserveWhileLocked(String participantId) {
+    if (attendees.contains(participantId)) {
+      return ReservationOutcome.ALREADY_REGISTERED;
+    }
+    if (!hasFreeSeat()) {
+      return ReservationOutcome.SESSION_FULL;
+    }
+    attendees.add(participantId);
+    return ReservationOutcome.RESERVED;
+  }
+
+  private boolean hasFreeSeat() {
+    return attendees.size() < capacity;
+  }
+
+  /**
+   * Whether the participant has a seat in this session.
+   *
+   * @param participantId participant id
+   * @return {@code true} if registered
+   */
+  public boolean isAttending(String participantId) {
+    lock.lock();
+    try {
+      return attendees.contains(participantId);
     } finally {
       lock.unlock();
     }
