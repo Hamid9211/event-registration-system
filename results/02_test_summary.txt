@@ -1,0 +1,12 @@
+Building Event Registration System 1.0-SNAPSHOT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.EventRegistrationAppIntegrationTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.participant.ParticipantDirectoryTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.processing.RegistrationProcessorTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.records.RecordRepositoryTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.registration.RegistrationServiceTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.session.ConferenceSessionTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.session.DuplicateRegistrationTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.session.SessionManagerTest
+Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+Building jar: target\event-registration-1.0-SNAPSHOT.jar
+BUILD SUCCESS
