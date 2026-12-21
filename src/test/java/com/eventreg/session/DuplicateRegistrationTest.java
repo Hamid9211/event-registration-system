@@ -1,6 +1,8 @@
 package com.eventreg.session;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,8 @@ class DuplicateRegistrationTest {
     assertEquals(ReservationOutcome.RESERVED, s.reserve("P0001"));
     assertEquals(ReservationOutcome.ALREADY_REGISTERED, s.reserve("P0001"));
     assertEquals(1, s.registeredCount());
+    assertTrue(s.isAttending("P0001"));
+    assertFalse(s.isAttending("P0002"));
   }
 
   @Test
