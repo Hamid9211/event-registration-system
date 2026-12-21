@@ -1,0 +1,59 @@
+
+=== 1. CONFERENCE SESSIONS (session management module) ===
+  S1  Opening Keynote            capacity  60
+  S2  AI and ML Workshop         capacity  20
+  S3  Cloud DevOps Lab           capacity  15
+  S4  Cyber Security Panel       capacity  25
+
+=== 2. INCOMING REQUESTS (240 from 4 producers at the same time) ===
+  producer help-desk     60 requests
+  producer mobile-app    60 requests
+  producer partner-api   60 requests
+  producer web-portal    60 requests
+
+=== 3. CONCURRENT PROCESSING (BlockingQueue capacity 32, 4 consumer threads, CompletableFuture per request) ===
+  [+  15 ms] consumer-1 Q0121 S1  CONFIRMED           Seat confirmed in S1
+  [+  15 ms] consumer-3 Q0001 S4  CONFIRMED           Seat confirmed in S4
+  [+  15 ms] consumer-4 Q0061 S4  CONFIRMED           Seat confirmed in S4
+  [+  15 ms] consumer-2 Q0181 S1  CONFIRMED           Seat confirmed in S1
+  [+  23 ms] consumer-4 Q0124 S1  CONFIRMED           Seat confirmed in S1
+  [+  24 ms] consumer-3 Q0123 S1  INVALID_PARTICIPANT Invalid e-mail address: student49-at-uni.edu
+  [+  23 ms] consumer-1 Q0122 S2  CONFIRMED           Seat confirmed in S2
+  [+  23 ms] consumer-2 Q0125 S2  CONFIRMED           Seat confirmed in S2
+  [+  29 ms] consumer-4 Q0126 S2  CONFIRMED           Seat confirmed in S2
+  [+  29 ms] consumer-3 Q0127 S3  CONFIRMED           Seat confirmed in S3
+  [+  30 ms] consumer-1 Q0128 S3  CONFIRMED           Seat confirmed in S3
+  [+  30 ms] consumer-2 Q0129 S2  CONFIRMED           Seat confirmed in S2
+  [+  37 ms] consumer-2 Q0004 S2  CONFIRMED           Seat confirmed in S2
+  [+  37 ms] consumer-1 Q0130 S4  CONFIRMED           Seat confirmed in S4
+  [+  37 ms] consumer-3 Q0003 S3  CONFIRMED           Seat confirmed in S3
+  [+  37 ms] consumer-4 Q0002 S2  CONFIRMED           Seat confirmed in S2
+  ... 224 more results
+  240 requests processed in 394 ms; peak queue size 32
+  Requests per consumer thread: {consumer-1=60, consumer-2=60, consumer-3=60, consumer-4=60}
+  Confirmation e-mails sent asynchronously: 102
+
+=== 4. RESULTS AND SESSION CAPACITY CHECK ===
+  Results by status: {CONFIRMED=102, DUPLICATE=58, SESSION_FULL=71, UNKNOWN_SESSION=4, INVALID_PARTICIPANT=5}
+  S1  Opening Keynote             42 /  60 seats  OK (capacity not exceeded)
+  S2  AI and ML Workshop          20 /  20 seats  OK (capacity not exceeded)
+  S3  Cloud DevOps Lab            15 /  15 seats  OK (capacity not exceeded)
+  S4  Cyber Security Panel        25 /  25 seats  OK (capacity not exceeded)
+
+=== 5. REGISTRATION RECORDS (records module) ===
+  102 records created; per session {S1=42, S2=20, S3=15, S4=25}
+  R00001 P0002 student7@uni.edu       S4  consumer-4
+  R00002 P0001 student11@uni.edu      S4  consumer-3
+  R00003 P0003 student4@uni.edu       S1  consumer-2
+  R00004 P0004 student67@uni.edu      S1  consumer-1
+  R00005 P0007 student22@uni.edu      S1  consumer-4
+  All records exported to output\registration-records.csv
+
+=== 6. WHY THE LOCK IS NEEDED (200 threads, 20 seats) ===
+  Without lock (check-then-act race): 43 seats sold
+  With ReentrantLock (ConferenceSession): 20 seats sold
+
+=== 7. THROUGHPUT: 1 CONSUMER vs 4 CONSUMERS (same 240 requests, 5 ms work each) ===
+  1 consumer:   1479 ms
+  4 consumers:   383 ms
+  Speed-up:    3.9x

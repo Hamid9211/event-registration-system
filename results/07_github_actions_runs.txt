@@ -1,0 +1,24 @@
+GitHub Actions - Java CI Pipeline (https://github.com/Hamid9211/event-registration-system/actions)
+
+success  push          main                                Merge pull request #1 from Hamid9211/ci/upgrade-actions                   50737857358
+success  pull_request  ci/upgrade-actions                  ci: upgrade GitHub Actions to Node 24 versions                            50737767803
+success  push          ci/upgrade-actions                  ci: upgrade checkout, setup-java and upload-artifact to Node 24 versions  50737762647
+success  push          feature/demo-app                    feat(app): add demonstration of concurrent registration processing        50737347412
+success  push          feature/concurrent-processing       feat(processing): producer-consumer registration with thread pool and…   50737342402
+success  push          feature/registration-records        feat(records): add registration records module with CSV export            50737337570
+success  push          feature/session-management          feat(session): add session management with lock-protected capacity        50737332004
+success  push          feature/participant-registration    feat(participant): add participant registration module                    50737327657
+success  push          ci/github-actions                   ci: add GitHub Actions workflow to build and test on every push           50737323414
+success  push          feature/duplicate-registration-tdd  refactor(session): REFACTOR - extract reservation rules, add isAttending  50737318258
+success  push          feature/duplicate-registration-tdd  feat(session): GREEN - reject duplicate registration for a session        50737271850
+failure  push          feature/duplicate-registration-tdd  test(session): RED - add failing tests for duplicate registration         50737193672
+success  push          main                                Merge branch 'feature/demo-app'                                           50737189503
+
+Failing run (RED commit, expected):
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <RESERVED>
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <SESSION_FULL>
+org.opentest4j.AssertionFailedError: expected: <1> but was: <20>
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <RESERVED>
+[ERROR] Tests run: 26, Failures: 4, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+##[error]Process completed with exit code 1.

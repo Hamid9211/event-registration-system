@@ -1,0 +1,30 @@
+Feature: a participant can hold at most one seat per session (DuplicateRegistrationTest)
+
+PS C:\...\Q1_EventRegistration> git checkout 4d597d8   # RED: tests written first
+PS C:\...\Q1_EventRegistration> mvn test
+Running com.eventreg.session.DuplicateRegistrationTest
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0 <<< FAILURE! -- in com.eventreg.session.DuplicateRegistrationTest
+[ERROR] com.eventreg.session.DuplicateRegistrationTest.secondRegistrationIsDuplicate <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <RESERVED>
+[ERROR] com.eventreg.session.DuplicateRegistrationTest.duplicateReportedBeforeFull <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <SESSION_FULL>
+[ERROR] com.eventreg.session.DuplicateRegistrationTest.concurrentDuplicates <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <20>
+[ERROR] com.eventreg.session.DuplicateRegistrationTest.duplicateDoesNotConsumeSeat <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <ALREADY_REGISTERED> but was: <RESERVED>
+[ERROR] Tests run: 26, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+
+PS C:\...\Q1_EventRegistration> git checkout 968cb8b   # GREEN: minimal code to pass
+PS C:\...\Q1_EventRegistration> mvn test
+Running com.eventreg.session.DuplicateRegistrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.session.DuplicateRegistrationTest
+Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+PS C:\...\Q1_EventRegistration> git checkout a951012   # REFACTOR: cleaner code, same behaviour
+PS C:\...\Q1_EventRegistration> mvn test
+Running com.eventreg.session.DuplicateRegistrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.eventreg.session.DuplicateRegistrationTest
+Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
