@@ -34,7 +34,8 @@ import java.util.stream.Collectors;
  * requests at the same time; a pool of consumer threads processes them; session capacity is
  * protected by locks; records are generated and exported.
  *
- * <p>Run: {@code mvn compile exec:java} or {@code java -jar target/event-registration-1.0-SNAPSHOT.jar}
+ * <p>Run: {@code mvn compile exec:java} or
+ * {@code java -jar target/event-registration-1.0-SNAPSHOT.jar}
  */
 public final class EventRegistrationApp {
 

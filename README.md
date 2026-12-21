@@ -36,5 +36,6 @@ java -jar target/event-registration-1.0-SNAPSHOT.jar   # demonstration
 | JUnit tests and results | `src/test/java`, `results/01_test_execution_log.txt`, `results/02_test_summary.txt` |
 | Red-Green-Refactor | commits `4d597d8` (RED), `968cb8b` (GREEN), `a951012` (REFACTOR) on `feature/duplicate-registration-tdd`; `results/05_tdd_red_green_refactor.txt` |
 | GitHub Actions workflow and runs | `.github/workflows/maven-ci.yml`, `results/07_github_actions_runs.txt`, `screenshots/04_github_actions_runs.png` |
+| Code quality (Checkstyle, PMD, SpotBugs) | `results/06_code_quality.txt`; Checkstyle enforced in `mvn package` |
 | Branches and commits | `results/08_git_history.txt` |
 | Concurrent processing demonstration | `results/03_demo_run_output.txt`, `screenshots/01..02` |

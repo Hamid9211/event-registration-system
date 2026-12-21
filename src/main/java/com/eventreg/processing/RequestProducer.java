@@ -12,7 +12,8 @@ import java.util.function.Supplier;
  * Producer: one source of incoming requests (for example one registration desk or web server).
  * It feeds its requests into the shared {@link RegistrationProcessor} queue.
  */
-public final class RequestProducer implements Supplier<List<CompletableFuture<RegistrationResult>>> {
+public final class RequestProducer
+    implements Supplier<List<CompletableFuture<RegistrationResult>>> {
 
   private final String name;
   private final List<RegistrationRequest> requests;
